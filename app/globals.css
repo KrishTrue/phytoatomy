@@ -1,1 +1,13 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap");
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: "DM Sans", var(--font-geist-sans), sans-serif;
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-playfair-display);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+}
