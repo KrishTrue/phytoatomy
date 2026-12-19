@@ -1,3 +1,4 @@
 allowBuilds:
   '@astryxdesign/cli': false
   "@astryxdesign/core": true
+  pnpm: set this to true or false

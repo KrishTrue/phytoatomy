@@ -12,17 +12,29 @@ export {};
 declare module '@astryxdesign/core/Button' {
   interface ButtonVariantMap {
     'cream': true;
+    'espresso': true;
+    'espresso-outline': true;
   }
 }
 
 declare module '@astryxdesign/core/Badge' {
   interface BadgeVariantMap {
     'gray': true;
+    'bestseller': true;
+    'popular': true;
+    'new-formula': true;
+    'formula': true;
   }
 }
 
 declare module '@astryxdesign/core/ProgressBar' {
   interface ProgressBarVariantMap {
     'disabled': true;
+  }
+}
+
+declare module '@astryxdesign/core/Card' {
+  interface CardVariantMap {
+    'apothecary': true;
   }
 }

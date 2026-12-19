@@ -170,26 +170,26 @@ export const phytoatomyTheme = {
     "--color-data-gray-3": "light-dark(#919191, #919191)",
     "--color-data-gray-4": "light-dark(#6a6a6a, #6a6a6a)",
     "--color-data-gray-5": "light-dark(#474747, #474747)",
-    "--color-background-surface": "#FCF8D9",
-    "--color-background-body": "#FFFDF4",
-    "--color-background-card": "#FCF8D9",
-    "--color-background-popover": "#FFFDF4",
-    "--color-background-muted": "rgba(59, 36, 11, 0.06)",
-    "--color-background-inverted": "#3B240B",
+    "--color-background-surface": "#F4E9DC",
+    "--color-background-body": "#F7EDE1",
+    "--color-background-card": "#F4E9DC",
+    "--color-background-popover": "#FAF3EA",
+    "--color-background-muted": "rgba(56, 46, 36, 0.06)",
+    "--color-background-inverted": "#382E24",
     "--color-background-error-inverted": "light-dark(#af1320, #be4e49)",
-    "--color-accent": "#3B240B",
-    "--color-accent-muted": "rgba(59, 36, 11, 0.1)",
+    "--color-accent": "#382E24",
+    "--color-accent-muted": "rgba(56, 46, 36, 0.1)",
     "--color-neutral": "light-dark(#0000000F, #ffffff1A)",
     "--color-overlay": "light-dark(#00000080, #000000CC)",
-    "--color-overlay-hover": "rgba(59, 36, 11, 0.07)",
-    "--color-overlay-pressed": "rgba(59, 36, 11, 0.14)",
-    "--color-text-primary": "#3B240B",
-    "--color-text-secondary": "rgba(59, 36, 11, 0.76)",
+    "--color-overlay-hover": "rgba(56, 46, 36, 0.07)",
+    "--color-overlay-pressed": "rgba(56, 46, 36, 0.13)",
+    "--color-text-primary": "#382E24",
+    "--color-text-secondary": "rgba(56, 46, 36, 0.72)",
     "--color-text-disabled": "light-dark(#919191, #525252)",
-    "--color-text-accent": "#3B240B",
+    "--color-text-accent": "#382E24",
     "--color-on-dark": "#ffffff",
     "--color-on-light": "#111111",
-    "--color-on-accent": "#FCF8D9",
+    "--color-on-accent": "#F7EDE1",
     "--color-on-success": "light-dark(#ffffff, #111111)",
     "--color-on-error": "light-dark(#ffffff, #111111)",
     "--color-on-warning": "#111111",
@@ -204,9 +204,9 @@ export const phytoatomyTheme = {
     "--color-on-success-muted": "light-dark(#00490b, #90ca90)",
     "--color-on-warning-muted": "light-dark(#4b3900, #eec448)",
     "--color-on-error-muted": "light-dark(#76000c, #ffaea7)",
-    "--color-icon-accent": "#3B240B",
-    "--color-icon-primary": "#3B240B",
-    "--color-icon-secondary": "rgba(59, 36, 11, 0.72)",
+    "--color-icon-accent": "#382E24",
+    "--color-icon-primary": "#382E24",
+    "--color-icon-secondary": "rgba(56, 46, 36, 0.68)",
     "--color-icon-disabled": "light-dark(#919191, #525252)",
     "--color-success": "light-dark(#198100, #64af4c)",
     "--color-warning": "#ffce2f",
@@ -214,8 +214,8 @@ export const phytoatomyTheme = {
     "--color-success-muted": "light-dark(#bce0bb, #90ca903D)",
     "--color-error-muted": "light-dark(#ffc4be, #ff98903D)",
     "--color-warning-muted": "light-dark(#fae19e, #e2b6233D)",
-    "--color-border": "rgba(59, 36, 11, 0.14)",
-    "--color-border-emphasized": "rgba(59, 36, 11, 0.28)",
+    "--color-border": "rgba(56, 46, 36, 0.14)",
+    "--color-border-emphasized": "rgba(56, 46, 36, 0.28)",
     "--color-border-control": "light-dark(#848484, #777777)",
     "--color-skeleton": "light-dark(#d4d4d4, #525252)",
     "--color-track": "light-dark(#c6c6c6, #5e5e5e)",
@@ -281,26 +281,38 @@ export const phytoatomyTheme = {
   },
   localTokens: {
     "--astryx-theme-neutral-color-status-fill-accent": "light-dark(#0074e2, #6d9cfe)",
-    "--phyto-hero-backdrop": "#C7B3A3",
-    "--phyto-hero-ink": "#FFFDF7",
-    "--phyto-hero-ink-muted": "rgba(255, 253, 247, 0.85)",
-    "--phyto-hero-cream": "#FCF8D9",
-    "--phyto-hero-cream-hover": "#FFFDF4",
-    "--phyto-hero-espresso": "#3B240B",
-    "--phyto-hero-espresso-hover": "#291806",
-    "--phyto-hero-scrim-strong": "rgba(43, 23, 6, 0.66)",
-    "--phyto-hero-scrim-soft": "rgba(43, 23, 6, 0.24)",
-    "--phyto-shadow-penumbra": "rgba(43, 23, 6, 0.45)",
-    "--phyto-shadow-penumbra-mid": "rgba(59, 36, 11, 0.28)",
-    "--phyto-shadow-core": "rgba(38, 19, 5, 0.62)",
-    "--phyto-shadow-core-mid": "rgba(46, 24, 8, 0.4)",
-    "--phyto-shadow-ao": "rgba(36, 18, 5, 0.78)",
-    "--phyto-shadow-amber": "rgba(138, 66, 16, 0.24)",
-    "--phyto-nav-shadow": "0 4px 20px -4px rgba(59, 36, 11, 0.12)"
+    "--phyto-hero-backdrop": "#C9B29E",
+    "--phyto-hero-bottom": "#E8CFBC",
+    "--phyto-hero-ink": "#FAF3EA",
+    "--phyto-hero-ink-muted": "rgba(250, 243, 234, 0.86)",
+    "--phyto-hero-cream": "#F7EDE1",
+    "--phyto-hero-cream-hover": "#FAF3EA",
+    "--phyto-hero-espresso": "#382E24",
+    "--phyto-hero-espresso-hover": "#292119",
+    "--phyto-hero-scrim-strong": "rgba(56, 46, 36, 0.62)",
+    "--phyto-hero-scrim-soft": "rgba(56, 46, 36, 0.22)",
+    "--phyto-shadow-penumbra": "rgba(44, 34, 24, 0.42)",
+    "--phyto-shadow-penumbra-mid": "rgba(56, 46, 36, 0.26)",
+    "--phyto-shadow-core": "rgba(40, 30, 20, 0.58)",
+    "--phyto-shadow-core-mid": "rgba(50, 39, 28, 0.36)",
+    "--phyto-shadow-ao": "rgba(38, 28, 18, 0.72)",
+    "--phyto-shadow-amber": "rgba(138, 92, 54, 0.2)",
+    "--phyto-nav-shadow": "0 4px 20px -4px rgba(56, 46, 36, 0.12)",
+    "--phyto-medicine-surface": "rgba(250, 243, 234, 0.76)",
+    "--phyto-medicine-surface-hover": "rgba(250, 243, 234, 0.92)",
+    "--phyto-medicine-border": "rgba(56, 46, 36, 0.14)",
+    "--phyto-medicine-border-strong": "rgba(56, 46, 36, 0.28)",
+    "--phyto-medicine-scrim-top": "#E8CFBC",
+    "--phyto-medicine-scrim-mid": "rgba(241, 230, 214, 0.42)",
+    "--phyto-medicine-scrim-bottom": "rgba(191, 182, 149, 0.14)",
+    "--phyto-medicine-media-bg": "rgba(241, 230, 214, 0.58)",
+    "--phyto-medicine-sage": "#B3AB87",
+    "--phyto-medicine-card-shadow": "0 18px 40px -22px rgba(56, 46, 36, 0.22)"
   },
   __localTokenOwners: {
     "--astryx-theme-neutral-color-status-fill-accent": "neutral",
     "--phyto-hero-backdrop": "phytoatomy",
+    "--phyto-hero-bottom": "phytoatomy",
     "--phyto-hero-ink": "phytoatomy",
     "--phyto-hero-ink-muted": "phytoatomy",
     "--phyto-hero-cream": "phytoatomy",
@@ -315,7 +327,17 @@ export const phytoatomyTheme = {
     "--phyto-shadow-core-mid": "phytoatomy",
     "--phyto-shadow-ao": "phytoatomy",
     "--phyto-shadow-amber": "phytoatomy",
-    "--phyto-nav-shadow": "phytoatomy"
+    "--phyto-nav-shadow": "phytoatomy",
+    "--phyto-medicine-surface": "phytoatomy",
+    "--phyto-medicine-surface-hover": "phytoatomy",
+    "--phyto-medicine-border": "phytoatomy",
+    "--phyto-medicine-border-strong": "phytoatomy",
+    "--phyto-medicine-scrim-top": "phytoatomy",
+    "--phyto-medicine-scrim-mid": "phytoatomy",
+    "--phyto-medicine-scrim-bottom": "phytoatomy",
+    "--phyto-medicine-media-bg": "phytoatomy",
+    "--phyto-medicine-sage": "phytoatomy",
+    "--phyto-medicine-card-shadow": "phytoatomy"
   },
   __localTokenLineage: ["neutral","phytoatomy"],
   components: {
@@ -444,12 +466,36 @@ export const phytoatomyTheme = {
         "fontWeight": "500"
       },
       "variant:cream": {
-        "backgroundColor": "#FCF8D9",
-        "color": "#3B240B",
-        "boxShadow": "0 6px 20px -4px rgba(43, 23, 6, 0.22)",
+        "backgroundColor": "#F7EDE1",
+        "color": "#382E24",
+        "boxShadow": "0 6px 20px -4px rgba(44, 34, 24, 0.2)",
         ":hover": {
-          "backgroundColor": "#FFFDF4",
-          "boxShadow": "0 10px 28px -4px rgba(43, 23, 6, 0.28)"
+          "backgroundColor": "#FAF3EA",
+          "boxShadow": "0 10px 28px -4px rgba(44, 34, 24, 0.26)"
+        }
+      },
+      "variant:espresso": {
+        "backgroundColor": "#382E24",
+        "color": "#F7EDE1",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "#382E24",
+        "boxShadow": "0 8px 20px -8px rgba(44, 34, 24, 0.32)",
+        ":hover": {
+          "backgroundColor": "#292119",
+          "borderColor": "#292119",
+          "boxShadow": "0 12px 24px -8px rgba(44, 34, 24, 0.4)"
+        }
+      },
+      "variant:espresso-outline": {
+        "backgroundColor": "rgba(250, 243, 234, 0.72)",
+        "color": "#382E24",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgba(56, 46, 36, 0.24)",
+        ":hover": {
+          "backgroundColor": "#FAF3EA",
+          "borderColor": "#382E24"
         }
       }
     },
@@ -497,6 +543,30 @@ export const phytoatomyTheme = {
       "variant:gray": {
         "backgroundColor": "var(--color-background-gray)",
         "color": "var(--color-text-gray)"
+      },
+      "variant:bestseller": {
+        "backgroundColor": "#382E24",
+        "color": "#F7EDE1"
+      },
+      "variant:popular": {
+        "backgroundColor": "rgba(179, 171, 135, 0.36)",
+        "color": "#382E24"
+      },
+      "variant:new-formula": {
+        "backgroundColor": "#F1E6D6",
+        "color": "#382E24",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgba(56, 46, 36, 0.18)"
+      },
+      "variant:formula": {
+        "backgroundColor": "rgba(250, 243, 234, 0.78)",
+        "color": "#382E24",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgba(56, 46, 36, 0.24)",
+        "borderRadius": "9999px",
+        "letterSpacing": "0.08em"
       }
     },
     "segmented-control": {
@@ -569,6 +639,20 @@ export const phytoatomyTheme = {
       },
       "variant:yellow": {
         "--color-text-secondary": "light-dark(#474747, #b9b9b9)"
+      },
+      "variant:apothecary": {
+        "backgroundColor": "rgba(250, 243, 234, 0.76)",
+        "color": "#382E24",
+        "borderColor": "rgba(56, 46, 36, 0.14)",
+        "borderRadius": "1rem",
+        "backdropFilter": "blur(12px)",
+        "boxShadow": "0 10px 30px -20px rgba(56, 46, 36, 0.18)",
+        "transition": "transform 220ms cubic-bezier(0.3, 1.2, 0.5, 1), border-color 200ms ease, background-color 200ms ease, box-shadow 220ms ease",
+        ":hover": {
+          "backgroundColor": "rgba(250, 243, 234, 0.94)",
+          "borderColor": "rgba(56, 46, 36, 0.28)",
+          "boxShadow": "0 18px 40px -20px rgba(56, 46, 36, 0.24)"
+        }
       }
     },
     "section": {

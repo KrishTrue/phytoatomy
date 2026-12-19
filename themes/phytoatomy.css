@@ -248,26 +248,26 @@
     --color-data-gray-3: light-dark(#919191, #919191);
     --color-data-gray-4: light-dark(#6a6a6a, #6a6a6a);
     --color-data-gray-5: light-dark(#474747, #474747);
-    --color-background-surface: #FCF8D9;
-    --color-background-body: #FFFDF4;
-    --color-background-card: #FCF8D9;
-    --color-background-popover: #FFFDF4;
-    --color-background-muted: rgba(59, 36, 11, 0.06);
-    --color-background-inverted: #3B240B;
+    --color-background-surface: #F4E9DC;
+    --color-background-body: #F7EDE1;
+    --color-background-card: #F4E9DC;
+    --color-background-popover: #FAF3EA;
+    --color-background-muted: rgba(56, 46, 36, 0.06);
+    --color-background-inverted: #382E24;
     --color-background-error-inverted: light-dark(#af1320, #be4e49);
-    --color-accent: #3B240B;
-    --color-accent-muted: rgba(59, 36, 11, 0.1);
+    --color-accent: #382E24;
+    --color-accent-muted: rgba(56, 46, 36, 0.1);
     --color-neutral: light-dark(#0000000F, #ffffff1A);
     --color-overlay: light-dark(#00000080, #000000CC);
-    --color-overlay-hover: rgba(59, 36, 11, 0.07);
-    --color-overlay-pressed: rgba(59, 36, 11, 0.14);
-    --color-text-primary: #3B240B;
-    --color-text-secondary: rgba(59, 36, 11, 0.76);
+    --color-overlay-hover: rgba(56, 46, 36, 0.07);
+    --color-overlay-pressed: rgba(56, 46, 36, 0.13);
+    --color-text-primary: #382E24;
+    --color-text-secondary: rgba(56, 46, 36, 0.72);
     --color-text-disabled: light-dark(#919191, #525252);
-    --color-text-accent: #3B240B;
+    --color-text-accent: #382E24;
     --color-on-dark: #ffffff;
     --color-on-light: #111111;
-    --color-on-accent: #FCF8D9;
+    --color-on-accent: #F7EDE1;
     --color-on-success: light-dark(#ffffff, #111111);
     --color-on-error: light-dark(#ffffff, #111111);
     --color-on-warning: #111111;
@@ -282,9 +282,9 @@
     --color-on-success-muted: light-dark(#00490b, #90ca90);
     --color-on-warning-muted: light-dark(#4b3900, #eec448);
     --color-on-error-muted: light-dark(#76000c, #ffaea7);
-    --color-icon-accent: #3B240B;
-    --color-icon-primary: #3B240B;
-    --color-icon-secondary: rgba(59, 36, 11, 0.72);
+    --color-icon-accent: #382E24;
+    --color-icon-primary: #382E24;
+    --color-icon-secondary: rgba(56, 46, 36, 0.68);
     --color-icon-disabled: light-dark(#919191, #525252);
     --color-success: light-dark(#198100, #64af4c);
     --color-warning: #ffce2f;
@@ -292,8 +292,8 @@
     --color-success-muted: light-dark(#bce0bb, #90ca903D);
     --color-error-muted: light-dark(#ffc4be, #ff98903D);
     --color-warning-muted: light-dark(#fae19e, #e2b6233D);
-    --color-border: rgba(59, 36, 11, 0.14);
-    --color-border-emphasized: rgba(59, 36, 11, 0.28);
+    --color-border: rgba(56, 46, 36, 0.14);
+    --color-border-emphasized: rgba(56, 46, 36, 0.28);
     --color-border-control: light-dark(#848484, #777777);
     --color-skeleton: light-dark(#d4d4d4, #525252);
     --color-track: light-dark(#c6c6c6, #5e5e5e);
@@ -366,22 +366,33 @@
     --color-border-error: var(--color-text-error);
     --duration-exit: var(--duration-fast);
     --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);
-    --phyto-hero-backdrop: #C7B3A3;
-    --phyto-hero-ink: #FFFDF7;
-    --phyto-hero-ink-muted: rgba(255, 253, 247, 0.85);
-    --phyto-hero-cream: #FCF8D9;
-    --phyto-hero-cream-hover: #FFFDF4;
-    --phyto-hero-espresso: #3B240B;
-    --phyto-hero-espresso-hover: #291806;
-    --phyto-hero-scrim-strong: rgba(43, 23, 6, 0.66);
-    --phyto-hero-scrim-soft: rgba(43, 23, 6, 0.24);
-    --phyto-shadow-penumbra: rgba(43, 23, 6, 0.45);
-    --phyto-shadow-penumbra-mid: rgba(59, 36, 11, 0.28);
-    --phyto-shadow-core: rgba(38, 19, 5, 0.62);
-    --phyto-shadow-core-mid: rgba(46, 24, 8, 0.4);
-    --phyto-shadow-ao: rgba(36, 18, 5, 0.78);
-    --phyto-shadow-amber: rgba(138, 66, 16, 0.24);
-    --phyto-nav-shadow: 0 4px 20px -4px rgba(59, 36, 11, 0.12);
+    --phyto-hero-backdrop: #C9B29E;
+    --phyto-hero-bottom: #E8CFBC;
+    --phyto-hero-ink: #FAF3EA;
+    --phyto-hero-ink-muted: rgba(250, 243, 234, 0.86);
+    --phyto-hero-cream: #F7EDE1;
+    --phyto-hero-cream-hover: #FAF3EA;
+    --phyto-hero-espresso: #382E24;
+    --phyto-hero-espresso-hover: #292119;
+    --phyto-hero-scrim-strong: rgba(56, 46, 36, 0.62);
+    --phyto-hero-scrim-soft: rgba(56, 46, 36, 0.22);
+    --phyto-shadow-penumbra: rgba(44, 34, 24, 0.42);
+    --phyto-shadow-penumbra-mid: rgba(56, 46, 36, 0.26);
+    --phyto-shadow-core: rgba(40, 30, 20, 0.58);
+    --phyto-shadow-core-mid: rgba(50, 39, 28, 0.36);
+    --phyto-shadow-ao: rgba(38, 28, 18, 0.72);
+    --phyto-shadow-amber: rgba(138, 92, 54, 0.2);
+    --phyto-nav-shadow: 0 4px 20px -4px rgba(56, 46, 36, 0.12);
+    --phyto-medicine-surface: rgba(250, 243, 234, 0.76);
+    --phyto-medicine-surface-hover: rgba(250, 243, 234, 0.92);
+    --phyto-medicine-border: rgba(56, 46, 36, 0.14);
+    --phyto-medicine-border-strong: rgba(56, 46, 36, 0.28);
+    --phyto-medicine-scrim-top: #E8CFBC;
+    --phyto-medicine-scrim-mid: rgba(241, 230, 214, 0.42);
+    --phyto-medicine-scrim-bottom: rgba(191, 182, 149, 0.14);
+    --phyto-medicine-media-bg: rgba(241, 230, 214, 0.58);
+    --phyto-medicine-sage: #B3AB87;
+    --phyto-medicine-card-shadow: 0 18px 40px -22px rgba(56, 46, 36, 0.22);
   }
 
   :scope {
@@ -524,14 +535,42 @@
   }
 
   .astryx-button[data-variant="cream"] {
-    background-color: #FCF8D9;
-    color: #3B240B;
-    box-shadow: 0 6px 20px -4px rgba(43, 23, 6, 0.22);
+    background-color: #F7EDE1;
+    color: #382E24;
+    box-shadow: 0 6px 20px -4px rgba(44, 34, 24, 0.2);
   }
 
   .astryx-button[data-variant="cream"]:hover:where(:not(:disabled,[aria-disabled="true"])) {
-    background-color: #FFFDF4;
-    box-shadow: 0 10px 28px -4px rgba(43, 23, 6, 0.28);
+    background-color: #FAF3EA;
+    box-shadow: 0 10px 28px -4px rgba(44, 34, 24, 0.26);
+  }
+
+  .astryx-button[data-variant="espresso"] {
+    background-color: #382E24;
+    color: #F7EDE1;
+    border-width: 1px;
+    border-style: solid;
+    border-color: #382E24;
+    box-shadow: 0 8px 20px -8px rgba(44, 34, 24, 0.32);
+  }
+
+  .astryx-button[data-variant="espresso"]:hover:where(:not(:disabled,[aria-disabled="true"])) {
+    background-color: #292119;
+    border-color: #292119;
+    box-shadow: 0 12px 24px -8px rgba(44, 34, 24, 0.4);
+  }
+
+  .astryx-button[data-variant="espresso-outline"] {
+    background-color: rgba(250, 243, 234, 0.72);
+    color: #382E24;
+    border-width: 1px;
+    border-style: solid;
+    border-color: rgba(56, 46, 36, 0.24);
+  }
+
+  .astryx-button[data-variant="espresso-outline"]:hover:where(:not(:disabled,[aria-disabled="true"])) {
+    background-color: #FAF3EA;
+    border-color: #382E24;
   }
 
   .astryx-badge[data-variant="neutral"] {
@@ -587,6 +626,34 @@
   .astryx-badge[data-variant="gray"] {
     background-color: var(--color-background-gray);
     color: var(--color-text-gray);
+  }
+
+  .astryx-badge[data-variant="bestseller"] {
+    background-color: #382E24;
+    color: #F7EDE1;
+  }
+
+  .astryx-badge[data-variant="popular"] {
+    background-color: rgba(179, 171, 135, 0.36);
+    color: #382E24;
+  }
+
+  .astryx-badge[data-variant="new-formula"] {
+    background-color: #F1E6D6;
+    color: #382E24;
+    border-width: 1px;
+    border-style: solid;
+    border-color: rgba(56, 46, 36, 0.18);
+  }
+
+  .astryx-badge[data-variant="formula"] {
+    background-color: rgba(250, 243, 234, 0.78);
+    color: #382E24;
+    border-width: 1px;
+    border-style: solid;
+    border-color: rgba(56, 46, 36, 0.24);
+    border-radius: 9999px;
+    letter-spacing: 0.08em;
   }
 
   .astryx-segmented-control {
@@ -668,6 +735,31 @@
 
   .astryx-card[data-variant="yellow"] {
     --color-text-secondary: light-dark(#474747, #b9b9b9);
+  }
+
+  .astryx-card[data-variant="apothecary"] {
+    background-color: rgba(250, 243, 234, 0.76);
+    color: #382E24;
+    border-color: rgba(56, 46, 36, 0.14);
+    border-radius: 1rem;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px -20px rgba(56, 46, 36, 0.18);
+    transition: transform 220ms cubic-bezier(0.3, 1.2, 0.5, 1), border-color 200ms ease, background-color 200ms ease, box-shadow 220ms ease;
+    --_card-radius: 1rem;
+    --_container-radius-top-left: 1rem;
+    --_container-radius-top-right: 1rem;
+    --_container-radius-bottom-right: 1rem;
+    --_container-radius-bottom-left: 1rem;
+    --_container-radius-start-start: initial;
+    --_container-radius-start-end: initial;
+    --_container-radius-end-start: initial;
+    --_container-radius-end-end: initial;
+  }
+
+  .astryx-card[data-variant="apothecary"]:hover:where(:not(:disabled,[aria-disabled="true"])) {
+    background-color: rgba(250, 243, 234, 0.94);
+    border-color: rgba(56, 46, 36, 0.28);
+    box-shadow: 0 18px 40px -20px rgba(56, 46, 36, 0.24);
   }
 
   .astryx-section {

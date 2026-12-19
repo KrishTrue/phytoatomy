@@ -189,6 +189,13 @@ const Hero = () => {
         className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-60 bg-gradient-to-t from-[var(--phyto-hero-scrim-strong)] via-[var(--phyto-hero-scrim-soft)] to-transparent md:hidden"
       />
 
+      {/* Seamless edge feather blending travertine base into the Medicines section */}
+      <Stack
+        aria-hidden="true"
+        gap={0}
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[25] h-20 bg-gradient-to-b from-transparent to-[var(--phyto-hero-bottom)] sm:h-24"
+      />
+
       {/* Right-aligned Editorial Copy & Astryx Pill CTA */}
       <HStack
         vAlign="end"
