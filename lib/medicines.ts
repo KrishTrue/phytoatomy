@@ -21,6 +21,7 @@ export interface Medicine {
   focus: string;
   category: Exclude<MedicineCategory, "All">;
   packSize: string;
+  price: number;
   image: string;
   imageAlt: string;
   summary: string;
@@ -52,6 +53,7 @@ export const MEDICINES: Medicine[] = [
     focus: "High BP",
     category: "Heart & BP",
     packSize: "60 Vati",
+    price: 28,
     image: "/assets/WhatsApp Image 2026-12-18 at 14.42.55.jpeg",
     imageAlt:
       "Phyto Signature Raktchaap Sthayu Vati Ayurvedic formulation for high blood pressure",
@@ -74,6 +76,7 @@ export const MEDICINES: Medicine[] = [
     focus: "Digestion",
     category: "Digestion",
     packSize: "60 Vati",
+    price: 24,
     image: "/assets/WhatsApp Image 2026-12-18 at 14.42.56 (2).jpeg",
     imageAlt:
       "Phyto Signature Agnibal Vati Ayurvedic formulation for digestive wellness",
@@ -103,6 +106,7 @@ export const MEDICINES: Medicine[] = [
     focus: "Immunity",
     category: "Immunity & Care",
     packSize: "60 Vati",
+    price: 29,
     image: "/assets/WhatsApp Image 2026-12-18 at 14.43.01.jpeg",
     imageAlt:
       "Phyto Signature Ojasbal Vati Ayurvedic formulation for daily immunity",
@@ -128,6 +132,7 @@ export const MEDICINES: Medicine[] = [
     focus: "Anxiety & Calm",
     category: "Detox & Balance",
     packSize: "60 Vati",
+    price: 32,
     image: "/assets/WhatsApp Image 2026-12-18 at 14.42.59 (1).jpeg",
     imageAlt:
       "Phyto Signature Prashanti Mannshuk Vati Ayurvedic formulation for stress and anxiety",
@@ -156,6 +161,7 @@ export const MEDICINES: Medicine[] = [
     focus: "Detox",
     category: "Detox & Balance",
     packSize: "60 Vati",
+    price: 34,
     image: "/assets/WhatsApp Image 2026-12-18 at 14.42.59.jpeg",
     imageAlt:
       "Phyto Signature Amritshuddhi Vati Ayurvedic formulation for daily detox",
@@ -186,6 +192,7 @@ export const MEDICINES: Medicine[] = [
     focus: "Cough & Cold",
     category: "Respiratory",
     packSize: "60 Vati",
+    price: 24,
     image: "/assets/WhatsApp Image 2026-12-18 at 14.42.58 (2).jpeg",
     imageAlt:
       "Phyto Signature Kasamrit Vati Ayurvedic formulation for cough and cold",
@@ -213,6 +220,7 @@ export const MEDICINES: Medicine[] = [
     focus: "Low BP",
     category: "Heart & BP",
     packSize: "60 Vati",
+    price: 28,
     image: "/assets/WhatsApp Image 2026-12-18 at 14.42.58 (1).jpeg",
     imageAlt:
       "Phyto Signature Pranabal Vati Ayurvedic formulation for low blood pressure",
@@ -238,6 +246,7 @@ export const MEDICINES: Medicine[] = [
     focus: "Sinusitis",
     category: "Respiratory",
     packSize: "60 Vati",
+    price: 26,
     image: "/assets/WhatsApp Image 2026-12-18 at 14.43.01 (1).jpeg",
     imageAlt:
       "Phyto Signature Nasarogya Vati Ayurvedic formulation for sinusitis relief",
@@ -266,6 +275,7 @@ export const MEDICINES: Medicine[] = [
     focus: "Piles Care",
     category: "Digestion",
     packSize: "60 Vati",
+    price: 25,
     image: "/assets/WhatsApp Image 2026-12-18 at 14.42.56.jpeg",
     imageAlt:
       "Phyto Signature Bawasir Vati Ayurvedic piles care formulation",
@@ -290,6 +300,7 @@ export const MEDICINES: Medicine[] = [
     focus: "Acidity",
     category: "Digestion",
     packSize: "60 Vati",
+    price: 24,
     image: "/assets/WhatsApp Image 2026-12-18 at 14.42.57 (1).jpeg",
     imageAlt:
       "Phyto Signature Amlashanti Vati Ayurvedic formulation for acidity",
@@ -318,6 +329,7 @@ export const MEDICINES: Medicine[] = [
     focus: "Fever",
     category: "Immunity & Care",
     packSize: "60 Vati",
+    price: 26,
     image: "/assets/WhatsApp Image 2026-12-18 at 14.42.56 (1).jpeg",
     imageAlt:
       "Phyto Signature Jwarashanti Vati Ayurvedic formulation for fever relief",
@@ -344,6 +356,7 @@ export const MEDICINES: Medicine[] = [
     focus: "Hormonal Balance",
     category: "Women's Health",
     packSize: "60 Vati",
+    price: 30,
     image: "/assets/WhatsApp Image 2026-12-18 at 14.43.00.jpeg",
     imageAlt:
       "Phyto Signature Cystara Vati Ayurvedic ovarian wellness and hormonal balance formula",
@@ -371,6 +384,7 @@ export const MEDICINES: Medicine[] = [
     focus: "Women's Wellness",
     category: "Women's Health",
     packSize: "60 Vati",
+    price: 29,
     image: "/assets/WhatsApp Image 2026-12-18 at 14.42.57.jpeg",
     imageAlt:
       "Phyto Signature Swet Padar Rodhak Vati Ayurvedic formula for women's wellness",
@@ -394,6 +408,7 @@ export const MEDICINES: Medicine[] = [
     focus: "Weight Balance",
     category: "Detox & Balance",
     packSize: "60 Vati",
+    price: 27,
     image: "/assets/WhatsApp Image 2026-12-18 at 14.43.00 (1).jpeg",
     imageAlt:
       "Phyto Signature Kayasantulan Vati Ayurvedic weight balance formula",

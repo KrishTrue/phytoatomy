@@ -13,6 +13,52 @@
   color-scheme: light;
 }
 
+@layer components {
+  /* Vertical rolling button label on hover and reverse on mouseleave */
+  .btn-roll-primary,
+  .btn-roll-secondary {
+    transition:
+      transform var(--duration-medium) var(--ease-move),
+      opacity var(--duration-fast-max) var(--ease-standard);
+    will-change: transform, opacity;
+  }
+
+  .btn-roll-primary {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+
+  .btn-roll-secondary {
+    transform: translate3d(0, 120%, 0);
+    opacity: 0;
+  }
+
+  .astryx-button:hover .btn-roll-primary,
+  .astryx-button:focus-visible .btn-roll-primary {
+    transform: translate3d(0, -120%, 0);
+    opacity: 0;
+  }
+
+  .astryx-button:hover .btn-roll-secondary,
+  .astryx-button:focus-visible .btn-roll-secondary {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-roll-primary,
+    .btn-roll-secondary {
+      transition: none;
+      transform: none;
+      will-change: auto;
+    }
+
+    .btn-roll-secondary {
+      opacity: 0;
+    }
+  }
+}
+
 @layer utilities {
   @keyframes phyto-wordmark-enter {
     0% {
@@ -20,6 +66,7 @@
       transform: translateY(20px) scale(0.985);
       letter-spacing: -0.01em;
     }
+
     100% {
       opacity: 0.96;
       transform: translateY(0) scale(1);
@@ -32,6 +79,7 @@
       opacity: 0;
       transform: translateY(24px) scale(0.97);
     }
+
     100% {
       opacity: 1;
       transform: translateY(0) scale(1);
@@ -42,6 +90,7 @@
     0% {
       opacity: 0;
     }
+
     100% {
       opacity: 1;
     }
@@ -52,6 +101,7 @@
       opacity: 0;
       transform: translateY(14px);
     }
+
     100% {
       opacity: 1;
       transform: translateY(0);
@@ -59,11 +109,13 @@
   }
 
   @keyframes phyto-light-breathe {
+
     0%,
     100% {
       opacity: 0.14;
       transform: translate3d(0, 0, 0) scale(1);
     }
+
     50% {
       opacity: 0.28;
       transform: translate3d(-1.5%, 1%, 0) scale(1.03);
@@ -75,9 +127,11 @@
       opacity: 0;
       transform: translateX(-140%) skewX(-20deg);
     }
+
     25% {
       opacity: 0.45;
     }
+
     100% {
       opacity: 0;
       transform: translateX(180%) skewX(-20deg);
@@ -87,22 +141,103 @@
   .hero-slant-shadow-ground {
     transform-origin: 50% 96.8%;
     transform: rotate(-15deg) scaleY(0.24) skewX(36deg);
-    mask-image: linear-gradient(
-      to left,
-      rgba(0, 0, 0, 0.95) 0%,
-      rgba(0, 0, 0, 0.65) 45%,
-      transparent 95%
-    );
+    mask-image: linear-gradient(to left,
+        rgba(0, 0, 0, 0.95) 0%,
+        rgba(0, 0, 0, 0.65) 45%,
+        transparent 95%);
   }
 
   .hero-slant-shadow-wall {
     transform-origin: 50% 96.8%;
     transform: rotate(-2deg) scaleY(0.86) skewX(22deg);
-    mask-image: linear-gradient(
-      to top left,
-      transparent 12%,
-      rgba(0, 0, 0, 0.85) 75%
-    );
+    mask-image: linear-gradient(to top left,
+        transparent 12%,
+        rgba(0, 0, 0, 0.85) 75%);
+  }
+
+  /* Gentle GPU backdrop parallax for MedicinesSection (--med-p: -1 -> 1) */
+  .medicine-parallax-bg {
+    transform: translate3d(0, calc(var(--med-p, 0) * -22px), 0) scale(1.06);
+    will-change: transform;
+  }
+
+  /* Product section scroll-triggered entrance choreography */
+  @keyframes phyto-heart-pop {
+    0% {
+      transform: scale(0.82);
+    }
+
+    50% {
+      transform: scale(1.24);
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .medicine-line-draw {
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--duration-slow) var(--ease-entrance);
+  }
+
+  [data-revealed="true"] .medicine-line-draw {
+    transform: scaleX(1);
+  }
+
+  .medicine-reveal {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition:
+      opacity var(--duration-slow) var(--ease-entrance),
+      transform var(--duration-slow) var(--ease-entrance);
+  }
+
+  .medicine-card-reveal {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.975);
+    transition:
+      opacity var(--duration-slow) var(--ease-entrance),
+      transform var(--duration-slow) var(--ease-entrance);
+  }
+
+  [data-revealed="true"] .medicine-reveal,
+  [data-revealed="true"] .medicine-card-reveal {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .medicine-delay-1 {
+    transition-delay: 80ms;
+  }
+
+  .medicine-delay-2 {
+    transition-delay: 160ms;
+  }
+
+  .medicine-delay-cta {
+    transition-delay: 480ms;
+  }
+
+  .medicine-card-stagger-0 {
+    transition-delay: 200ms;
+  }
+
+  .medicine-card-stagger-1 {
+    transition-delay: 280ms;
+  }
+
+  .medicine-card-stagger-2 {
+    transition-delay: 360ms;
+  }
+
+  .medicine-card-stagger-3 {
+    transition-delay: 440ms;
+  }
+
+  .animate-heart-pop {
+    animation: phyto-heart-pop var(--duration-fast-max) var(--ease-entrance);
   }
 
   .animate-hero-wordmark {
@@ -138,6 +273,16 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+
+    .medicine-parallax-bg {
+      transform: none;
+      will-change: auto;
+    }
+
+    .medicine-line-draw,
+    .medicine-reveal,
+    .medicine-card-reveal,
+    .animate-heart-pop,
     .animate-hero-wordmark,
     .animate-hero-bottle,
     .animate-hero-shadow,
@@ -147,6 +292,7 @@
     .animate-hero-light,
     .animate-hero-glint {
       animation: none;
+      transition: none;
       transform: none;
       opacity: 1;
     }
@@ -157,6 +303,9 @@
   }
 
   @media (prefers-reduced-motion: reduce) and (pointer: coarse) {
+
+    .medicine-reveal,
+    .medicine-card-reveal,
     .animate-hero-wordmark,
     .animate-hero-bottle,
     .animate-hero-shadow,

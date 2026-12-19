@@ -3,6 +3,7 @@
 import React from "react";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
+import RollingButtonLabel from "@/components/ui/RollingButtonLabel";
 
 function ArrowRightIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -33,6 +34,8 @@ export default function HeroCta() {
           className="transition-transform duration-[var(--duration-fast)] ease-[var(--ease-move)] group-hover:translate-x-1"
         />
       }
-    />
+    >
+      <RollingButtonLabel text="Shop by Need" />
+    </Button>
   );
 }
