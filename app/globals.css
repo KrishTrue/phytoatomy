@@ -1,13 +1,174 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap");
-@import "tailwindcss";
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
 
-@theme inline {
-  --font-sans: "DM Sans", var(--font-geist-sans), sans-serif;
-  --font-mono: var(--font-geist-mono);
-  --font-serif: var(--font-playfair-display);
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap");
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "../themes/phytoatomy.css";
+@import "@astryxdesign/core/tailwind-theme.css";
+@import "tailwindcss/utilities.css" layer(utilities);
+
+:where(html:not([data-theme])) {
+  color-scheme: light;
+}
+
+@layer utilities {
+  @keyframes phyto-wordmark-enter {
+    0% {
+      opacity: 0;
+      transform: translateY(20px) scale(0.985);
+      letter-spacing: -0.01em;
+    }
+    100% {
+      opacity: 0.96;
+      transform: translateY(0) scale(1);
+      letter-spacing: -0.03em;
+    }
+  }
+
+  @keyframes phyto-bottle-enter {
+    0% {
+      opacity: 0;
+      transform: translateY(24px) scale(0.97);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes phyto-shadow-enter {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes phyto-copy-enter {
+    0% {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes phyto-light-breathe {
+    0%,
+    100% {
+      opacity: 0.14;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      opacity: 0.28;
+      transform: translate3d(-1.5%, 1%, 0) scale(1.03);
+    }
+  }
+
+  @keyframes phyto-glass-glint {
+    0% {
+      opacity: 0;
+      transform: translateX(-140%) skewX(-20deg);
+    }
+    25% {
+      opacity: 0.45;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(180%) skewX(-20deg);
+    }
+  }
+
+  .hero-slant-shadow-ground {
+    transform-origin: 50% 96.8%;
+    transform: rotate(-15deg) scaleY(0.24) skewX(36deg);
+    mask-image: linear-gradient(
+      to left,
+      rgba(0, 0, 0, 0.95) 0%,
+      rgba(0, 0, 0, 0.65) 45%,
+      transparent 95%
+    );
+  }
+
+  .hero-slant-shadow-wall {
+    transform-origin: 50% 96.8%;
+    transform: rotate(-2deg) scaleY(0.86) skewX(22deg);
+    mask-image: linear-gradient(
+      to top left,
+      transparent 12%,
+      rgba(0, 0, 0, 0.85) 75%
+    );
+  }
+
+  .animate-hero-wordmark {
+    animation: phyto-wordmark-enter var(--duration-slow) var(--ease-entrance) both;
+  }
+
+  .animate-hero-bottle {
+    animation: phyto-bottle-enter var(--duration-slow) var(--ease-entrance) 120ms both;
+  }
+
+  .animate-hero-shadow {
+    animation: phyto-shadow-enter var(--duration-slow) var(--ease-entrance) 160ms both;
+  }
+
+  .animate-hero-kicker {
+    animation: phyto-copy-enter var(--duration-medium-max) var(--ease-entrance) 220ms both;
+  }
+
+  .animate-hero-copy {
+    animation: phyto-copy-enter var(--duration-medium-max) var(--ease-entrance) 300ms both;
+  }
+
+  .animate-hero-cta {
+    animation: phyto-copy-enter var(--duration-medium-max) var(--ease-entrance) 380ms both;
+  }
+
+  .animate-hero-light {
+    animation: phyto-light-breathe 7s ease-in-out infinite;
+  }
+
+  .animate-hero-glint {
+    animation: phyto-glass-glint var(--duration-slow-max) var(--ease-standard) 650ms 1 both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-hero-wordmark,
+    .animate-hero-bottle,
+    .animate-hero-shadow,
+    .animate-hero-kicker,
+    .animate-hero-copy,
+    .animate-hero-cta,
+    .animate-hero-light,
+    .animate-hero-glint {
+      animation: none;
+      transform: none;
+      opacity: 1;
+    }
+
+    .animate-hero-glint {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) and (pointer: coarse) {
+    .animate-hero-wordmark,
+    .animate-hero-bottle,
+    .animate-hero-shadow,
+    .animate-hero-kicker,
+    .animate-hero-copy,
+    .animate-hero-cta {
+      animation: phyto-copy-enter 200ms linear both;
+    }
+  }
 }
 
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-family-body);
   font-optical-sizing: auto;
 }

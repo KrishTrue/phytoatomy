@@ -2,6 +2,15 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { Button } from "@astryxdesign/core/Button";
+import { HStack } from "@astryxdesign/core/HStack";
+import { Icon } from "@astryxdesign/core/Icon";
+import { IconButton } from "@astryxdesign/core/IconButton";
+import { List, ListItem } from "@astryxdesign/core/List";
+import { Section } from "@astryxdesign/core/Section";
+import { Stack } from "@astryxdesign/core/Stack";
+import { Text } from "@astryxdesign/core/Text";
+import { VStack } from "@astryxdesign/core/VStack";
 
 interface NavDropdownItem {
   label: string;
@@ -39,14 +48,9 @@ const NAV_ITEMS: NavItem[] = [
   { label: "REVIEWS", href: "#reviews" },
 ];
 
-function ChevronDownIcon({ className = "" }: { className?: string }) {
+function ChevronDownIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-    >
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" {...props}>
       <path
         d="M4 6l4 4 4-4"
         stroke="currentColor"
@@ -58,14 +62,9 @@ function ChevronDownIcon({ className = "" }: { className?: string }) {
   );
 }
 
-function SearchIcon({ className = "" }: { className?: string }) {
+function SearchIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-    >
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" {...props}>
       <circle
         cx="9"
         cy="9"
@@ -83,14 +82,9 @@ function SearchIcon({ className = "" }: { className?: string }) {
   );
 }
 
-function UserIcon({ className = "" }: { className?: string }) {
+function UserIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-    >
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
       <circle
         cx="12"
         cy="8.5"
@@ -108,14 +102,9 @@ function UserIcon({ className = "" }: { className?: string }) {
   );
 }
 
-function BasketIcon({ className = "" }: { className?: string }) {
+function BasketIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-    >
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
       <path
         d="M4.5 10.5h15l-1.35 7.2a1.5 1.5 0 0 1-1.47 1.22H7.32a1.5 1.5 0 0 1-1.47-1.22L4.5 10.5Z"
         stroke="currentColor"
@@ -132,35 +121,34 @@ function BasketIcon({ className = "" }: { className?: string }) {
   );
 }
 
-function MenuIcon({ open }: { open: boolean }) {
+function OpenMenuIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-      className="h-5 w-5"
-    >
-      {open ? (
-        <path
-          d="M6 6l12 12M18 6L6 18"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-        />
-      ) : (
-        <path
-          d="M4 7h16M4 12h16M4 17h16"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-        />
-      )}
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M4 7h16M4 12h16M4 17h16"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function CloseMenuIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M6 6l12 12M18 6L6 18"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
 
 const Navbar = () => {
-  const upperNavRef = useRef<HTMLDivElement>(null);
+  const upperNavRef = useRef<HTMLElement>(null);
   const navContainerRef = useRef<HTMLElement>(null);
   const [isStuck, setIsStuck] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -168,8 +156,6 @@ const Navbar = () => {
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Detect when the upper announcement bar scrolls out of the viewport
-  // so the sticky bottom nav can add an elevation border/shadow.
   useEffect(() => {
     const upperEl = upperNavRef.current;
     if (!upperEl) return;
@@ -185,7 +171,6 @@ const Navbar = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Close open dropdowns on outside click or Escape.
   useEffect(() => {
     const handlePointerDown = (event: MouseEvent) => {
       if (
@@ -218,57 +203,79 @@ const Navbar = () => {
   return (
     <>
       {/* Upper Nav: scrolls away naturally */}
-      <div
+      <Section
         ref={upperNavRef}
+        variant="transparent"
+        padding={0}
         role="region"
         aria-label="Promotional announcement"
-        className="flex h-10 w-full items-center justify-center bg-[#3B240B] px-4 text-center font-sans text-[13px] font-medium tracking-[0.02em] text-[#FFFDF4]"
+        className="flex h-10 w-full items-center justify-center bg-inverted px-4 text-center font-sans text-on-accent"
       >
-        <p className="mx-auto max-w-[1400px] truncate">
+        <Text
+          as="p"
+          type="supporting"
+          className="mx-auto max-w-[1400px] truncate font-medium tracking-[0.02em] text-on-accent"
+        >
           🎉 New customers save 25% + Free shipping over $50
-        </p>
-      </div>
+        </Text>
+      </Section>
 
-      {/* Bottom Nav: sticks/fixes to the top once the upper nav scrolls out */}
-      <nav
+      {/* Bottom Nav: sticks to top once upper nav scrolls out */}
+      <Stack
+        as="nav"
         ref={navContainerRef}
         aria-label="Primary navigation"
-        className={`sticky top-0 z-50 w-full bg-[#FCF8D9] font-sans text-[#3B240B] transition-shadow duration-200 ${
-          isStuck
-            ? "border-b border-[#3B240B]/15 shadow-[0_4px_20px_-4px_rgba(59,36,11,0.12)]"
-            : "border-b border-[#3B240B]/10"
+        gap={0}
+        className={`sticky top-0 z-50 w-full border-b border-border bg-surface font-sans text-primary transition-shadow duration-[var(--duration-fast)] ease-[var(--ease-standard)] ${
+          isStuck ? "shadow-[var(--phyto-nav-shadow)]" : ""
         }`}
       >
-        <div className="mx-auto flex h-[72px] max-w-[1400px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
+        <HStack
+          vAlign="center"
+          hAlign="between"
+          gap={4}
+          className="mx-auto h-[72px] w-full max-w-[1400px] px-5 sm:px-8 lg:px-12"
+        >
           {/* Mobile menu toggle + Brand Wordmark */}
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
+          <HStack vAlign="center" gap={3}>
+            <IconButton
+              variant="ghost"
+              size="sm"
+              label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
-              aria-label="Toggle navigation menu"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#3B240B] transition-colors hover:bg-[#3B240B]/10 lg:hidden"
-            >
-              <MenuIcon open={mobileMenuOpen} />
-            </button>
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              icon={<Icon icon={mobileMenuOpen ? CloseMenuIcon : OpenMenuIcon} size="md" />}
+              className="lg:hidden"
+            />
 
             <Link
               href="/"
-              className="shrink-0 font-serif text-[26px] leading-none tracking-[-0.02em] text-[#3B240B] sm:text-[30px]"
+              className="shrink-0 font-heading text-3xl leading-none tracking-[-0.02em] text-primary"
             >
-              Phyto<span className="italic">atomy</span>
+              Phyto
+              <Text as="span" type="inherit" className="italic">
+                atomy
+              </Text>
             </Link>
-          </div>
+          </HStack>
 
           {/* Center Navigation Links (Desktop) */}
-          <ul className="hidden items-center gap-7 lg:flex xl:gap-9">
+          <Stack
+            as="ul"
+            direction="horizontal"
+            gap={6}
+            vAlign="center"
+            className="hidden lg:flex lg:gap-7 xl:gap-9"
+          >
             {NAV_ITEMS.map((item) => {
               const hasDropdown = Boolean(item.items?.length);
               const isOpen = openDropdown === item.label;
 
               return (
-                <li
+                <Stack
+                  as="li"
                   key={item.label}
+                  gap={0}
                   className="relative"
                   onMouseEnter={() =>
                     hasDropdown ? setOpenDropdown(item.label) : undefined
@@ -279,118 +286,126 @@ const Navbar = () => {
                 >
                   {hasDropdown ? (
                     <>
-                      <button
-                        type="button"
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        label={item.label}
                         aria-expanded={isOpen}
                         onClick={() =>
                           setOpenDropdown((prev) =>
                             prev === item.label ? null : item.label
                           )
                         }
-                        className="inline-flex items-center gap-1.5 py-2 text-[12.5px] font-semibold tracking-[0.1em] text-[#3B240B] transition-opacity hover:opacity-75"
-                      >
-                        <span>{item.label}</span>
-                        <ChevronDownIcon
-                          className={`h-3.5 w-3.5 text-[#3B240B]/70 transition-transform duration-150 ${
-                            isOpen ? "rotate-180" : ""
-                          }`}
-                        />
-                      </button>
+                        endContent={
+                          <Icon
+                            icon={ChevronDownIcon}
+                            size="xsm"
+                            color="secondary"
+                            className={`transition-transform duration-[var(--duration-fast)] ease-[var(--ease-standard)] ${
+                              isOpen ? "rotate-180" : ""
+                            }`}
+                          />
+                        }
+                        className="text-xs font-semibold tracking-[0.1em] text-primary"
+                      />
 
                       {isOpen && (
-                        <div className="absolute left-0 top-full pt-1">
-                          <div className="min-w-[190px] rounded-md border border-[#3B240B]/15 bg-[#FCF8D9] py-2 shadow-lg">
-                            {item.items?.map((subItem) => (
-                              <Link
-                                key={subItem.label}
-                                href={subItem.href}
-                                onClick={() => setOpenDropdown(null)}
-                                className="block px-4 py-2 text-[13px] text-[#3B240B] transition-colors hover:bg-[#3B240B]/10"
-                              >
-                                {subItem.label}
-                              </Link>
-                            ))}
-                          </div>
-                        </div>
+                        <Stack gap={0} className="absolute left-0 top-full pt-1">
+                          <Stack
+                            gap={0}
+                            className="min-w-[200px] rounded-md border border-border bg-surface py-1 shadow-md"
+                          >
+                            <List density="compact">
+                              {item.items?.map((subItem) => (
+                                <ListItem
+                                  key={subItem.label}
+                                  label={subItem.label}
+                                  href={subItem.href}
+                                  onClick={() => setOpenDropdown(null)}
+                                />
+                              ))}
+                            </List>
+                          </Stack>
+                        </Stack>
                       )}
                     </>
                   ) : (
                     <Link
                       href={item.href}
-                      className="inline-flex items-center py-2 text-[12.5px] font-semibold tracking-[0.1em] text-[#3B240B] transition-opacity hover:opacity-75"
+                      className="inline-flex items-center py-2 text-xs font-semibold tracking-[0.1em] text-primary transition-opacity duration-[var(--duration-fast)] hover:opacity-75"
                     >
                       {item.label}
                     </Link>
                   )}
-                </li>
+                </Stack>
               );
             })}
-          </ul>
+          </Stack>
 
-          {/* Right Search + Account & Basket Buttons */}
-          <div className="flex items-center gap-3 sm:gap-4">
+          {/* Right Search + Account & Basket Circular Icon Buttons */}
+          <HStack vAlign="center" gap={3} className="sm:gap-4">
             <form
               onSubmit={handleSearchSubmit}
-              className="hidden items-center gap-2 border-b border-[#3B240B]/75 pb-1 transition-colors focus-within:border-[#3B240B] md:flex md:w-44 lg:w-48 xl:w-56"
+              className="hidden items-center gap-2 border-b border-primary/75 pb-1 transition-colors focus-within:border-primary md:flex md:w-44 lg:w-48 xl:w-56"
             >
-              <SearchIcon className="h-4 w-4 shrink-0 text-[#3B240B]/75" />
+              <Icon icon={SearchIcon} size="sm" color="secondary" className="shrink-0" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search"
                 aria-label="Search products"
-                className="w-full bg-transparent text-[13px] text-[#3B240B] placeholder:text-[#3B240B]/70 focus:outline-none"
+                className="w-full bg-transparent text-sm text-primary placeholder:text-secondary focus:outline-none"
               />
             </form>
 
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                aria-label="Account"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#3B240B] text-[#FCF8D9] transition-colors hover:bg-[#291806]"
-              >
-                <UserIcon className="h-[18px] w-[18px]" />
-              </button>
-
-              <button
-                type="button"
-                aria-label="Shopping basket"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#3B240B] text-[#FCF8D9] transition-colors hover:bg-[#291806]"
-              >
-                <BasketIcon className="h-[18px] w-[18px]" />
-              </button>
-            </div>
-          </div>
-        </div>
+            <HStack vAlign="center" gap={2}>
+              <IconButton
+                variant="primary"
+                size="md"
+                label="Account"
+                icon={<Icon icon={UserIcon} size="sm" />}
+              />
+              <IconButton
+                variant="primary"
+                size="md"
+                label="Shopping basket"
+                icon={<Icon icon={BasketIcon} size="sm" />}
+              />
+            </HStack>
+          </HStack>
+        </HStack>
 
         {/* Mobile Dropdown Drawer */}
         {mobileMenuOpen && (
-          <div className="border-t border-[#3B240B]/15 bg-[#FCF8D9] px-5 pb-5 pt-4 lg:hidden">
+          <VStack
+            gap={3}
+            className="border-t border-border bg-surface px-5 pb-5 pt-4 lg:hidden"
+          >
             <form
               onSubmit={handleSearchSubmit}
-              className="mb-4 flex items-center gap-2 border-b border-[#3B240B]/75 pb-1.5 md:hidden"
+              className="flex items-center gap-2 border-b border-primary/75 pb-1.5 md:hidden"
             >
-              <SearchIcon className="h-4 w-4 shrink-0 text-[#3B240B]/75" />
+              <Icon icon={SearchIcon} size="sm" color="secondary" className="shrink-0" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search"
                 aria-label="Search products"
-                className="w-full bg-transparent text-sm text-[#3B240B] placeholder:text-[#3B240B]/70 focus:outline-none"
+                className="w-full bg-transparent text-sm text-primary placeholder:text-secondary focus:outline-none"
               />
             </form>
 
-            <ul className="space-y-1">
+            <VStack as="ul" gap={1}>
               {NAV_ITEMS.map((item) => {
                 const hasDropdown = Boolean(item.items?.length);
                 const isExpanded = mobileExpanded === item.label;
 
                 return (
-                  <li key={item.label}>
+                  <Stack as="li" key={item.label} gap={0}>
                     {hasDropdown ? (
-                      <div>
+                      <VStack gap={1}>
                         <button
                           type="button"
                           aria-expanded={isExpanded}
@@ -399,46 +414,51 @@ const Navbar = () => {
                               prev === item.label ? null : item.label
                             )
                           }
-                          className="flex w-full items-center justify-between py-2.5 text-[13px] font-medium tracking-[0.06em] text-[#3B240B]"
+                          className="flex w-full items-center justify-between py-2.5 text-xs font-semibold tracking-[0.1em] text-primary"
                         >
-                          <span>{item.label}</span>
+                          <Text as="span" type="inherit">
+                            {item.label}
+                          </Text>
                           <ChevronDownIcon
-                            className={`h-4 w-4 transition-transform ${
+                            className={`h-4 w-4 transition-transform duration-[var(--duration-fast)] ${
                               isExpanded ? "rotate-180" : ""
                             }`}
                           />
                         </button>
                         {isExpanded && (
-                          <div className="mb-2 space-y-1 border-l border-[#3B240B]/20 pl-3">
+                          <VStack
+                            gap={1}
+                            className="mb-2 border-l border-border pl-3"
+                          >
                             {item.items?.map((subItem) => (
                               <Link
                                 key={subItem.label}
                                 href={subItem.href}
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="block py-1.5 text-[13px] text-[#3B240B]/85 hover:text-[#3B240B]"
+                                className="block py-1.5 text-sm text-secondary hover:text-primary"
                               >
                                 {subItem.label}
                               </Link>
                             ))}
-                          </div>
+                          </VStack>
                         )}
-                      </div>
+                      </VStack>
                     ) : (
                       <Link
                         href={item.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="block py-2.5 text-[13px] font-medium tracking-[0.06em] text-[#3B240B]"
+                        className="block py-2.5 text-xs font-semibold tracking-[0.1em] text-primary"
                       >
                         {item.label}
                       </Link>
                     )}
-                  </li>
+                  </Stack>
                 );
               })}
-            </ul>
-          </div>
+            </VStack>
+          </VStack>
         )}
-      </nav>
+      </Stack>
     </>
   );
 };
